@@ -9,24 +9,28 @@
 | 水塔 WaterTower 1.0.4 | `watertower` | `watertower-local` |
 | 全自动制毒机 DreamDust 0.3.62-beta | `dream_dust_automation` | `dreamdust-automation-local` |
 
-## 安装
+## 中文安装步骤
 
-1. 完全退出游戏。
-2. 把压缩包里的 `watertower_fixhub` 文件夹解压到：
-   `...\steamapps\common\Probably Stolen\Mods\`
-   解压后应保证 `Mods\watertower_fixhub\manifest.xml` 存在，`payload` 文件夹与 `WaterTowerFixHub.dll` 在同一层。
-3. 启动游戏，进入「模组管理」，找到 **制毒机和水塔修复补丁**，信任并启用它。
-4. 重启游戏（或按游戏提示让新启用的 mod 生效）。
-5. 在「模组管理」里选中 **制毒机和水塔修复补丁**，点击右侧的齿轮按钮打开修复面板。
-6. 在面板里点对应 mod 的 **安装修复版**。面板会显示每个目标的状态：已生效、已安装待重启、本次未启用、未安装或检测到其他版本。
-7. 再次完全退出并重启游戏。在「模组管理」里信任并启用新生成的本地副本（如果原来已经启用了 `watertower-local`，这一项通常无需重复操作），然后进入存档即可。
+1. **下载安装包**：打开 [Releases v1.0.0](https://github.com/Mathics-f/probably-stolen-mod-fixes/releases/tag/v1.0.0)，下载 `watertower_fixhub-v1.0.0.zip`。不要下载 `source.zip`，那是源码包。
+2. **完全退出游戏**：关闭游戏窗口，并确认任务管理器里没有 `Probably Stolen.exe`。
+3. **解压到 Mods 目录**：把压缩包里的 `watertower_fixhub` 文件夹解压到游戏目录的 `Mods` 下，例如：
+   `D:\steam\steamapps\common\Probably Stolen\Mods\`
+   解压后应保证下面这些路径存在：
+   - `Mods\watertower_fixhub\manifest.xml`
+   - `Mods\watertower_fixhub\WaterTowerFixHub.dll`
+   - `Mods\watertower_fixhub\payload\`（与 DLL 在同一层）
+4. **启动游戏并信任修复面板**：进入「模组管理」，找到 **制毒机和水塔修复补丁**，点击信任并启用它。
+5. **重启游戏**：按游戏提示重启；如果启用后没有提示，也请完全退出再启动一次，让刚启用的修复面板 mod 载入。
+6. **打开修复面板**：在「模组管理」里选中 **制毒机和水塔修复补丁**，点击右侧的齿轮按钮。
+7. **安装对应的修复版**：在面板里找到要修的 mod，点击 **安装修复版**。面板会显示每个目标的状态：已生效、已安装待重启、本次未启用、未安装或检测到其他版本。
+8. **重启并启用本地副本**：再次完全退出并重启游戏。在「模组管理」里信任并启用面板新生成的本地副本（水塔是 `watertower-local`，制毒机是 `dreamdust-automation-local`；如果原来已经启用了对应副本，通常无需重复操作），然后进入存档即可。
 
-> 面板只会写入 `Mods` 下的本地覆盖副本；不会改动工坊原件、存档或配置。若目标目录已存在，会先备份到 `%USERPROFILE%\AppData\LocalLow\...` 下游戏持久化目录的 `WaterTowerFixHub\backups\`（面板里打开“显示文件路径”可以看到完整路径）。
+> 修复面板只会在 `Mods` 下生成或更新本地覆盖副本，不会改动工坊原件、存档或配置。若目标目录已存在，会先备份到 `%USERPROFILE%\AppData\LocalLow\...` 下游戏持久化目录的 `WaterTowerFixHub\backups\`（面板里打开“显示文件路径”可以看到完整路径）。
 
 ## 修复内容
 
 - **WaterTower**：新版游戏把 mod 的外部反射收紧到官方 `ModReflect` API，旧版直接调用 `System.Reflection` 的写法会被扫描器拒绝。修复版迁移到 `ModReflect`，并把脚本补丁改为反射安全调用，适配新版本新增的涡轮加速器、大水箱、电流转换器等物品。
-- **DreamDustAutomation**：同样是新版本反射/脚本兼容问题，修复版已通过游戏扫描并在新版本中正常运行。
+- **DreamDustAutomation**：新版本扫描器的 `threads` 规则拒绝跨 MonoBehaviour 启动协程；修复版新增自托管协程宿主并替换相关调用，已通过游戏扫描并在新版本中正常运行。
 - 本仓库中的两个修复版 DLL 均为原 mod 的兼容性修复；工坊原件不会被修改。
 
 ## 为什么压缩包里会有额外的 DLL
