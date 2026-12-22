@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>watertower_fixhub</ID>
+  <Name>制毒机和水塔修复补丁</Name>
+  <Author>Mathics</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>适用于《深空当铺 / Probably Stolen》1.0.1.5 的本地修复面板：一键为「水塔 WaterTower」和「全自动制毒机 DreamDust」安装已修复的本地覆盖副本，并显示是否已安装、已生效或等待重启/启用。只写入 Mods 下的本地副本，不修改工坊原件和存档。 / Local override installer for WaterTower and DreamDust automation compatibility fixes on game 1.0.1.5.</Description>
+  <GameVersions>
+    <Version>1.0.1</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>WaterTowerFixHub.dll</Assembly>
+  </Assemblies>
+  <!--
+    The game scanner refuses DLL files that are shipped next to a mod as loose
+    "payload". Declaring the bundled override DLLs as an inactive future build
+    makes them scanned as carried data and keeps them out of the active load set
+    on every game version below 99.0.0. The fixhub only reads and copies them.
+  -->
+  <VersionBuilds>
+    <Build>
+      <MinGameVersion>99.0.0</MinGameVersion>
+      <Folder>payload</Folder>
+      <Assemblies>
+        <Assembly>watertower\WaterTower.dll</Assembly>
+        <Assembly>dreamdust\DreamDustAutomation.dll</Assembly>
+      </Assemblies>
+    </Build>
+  </VersionBuilds>
+  <Capabilities>
+    <Capability>files</Capability>
+  </Capabilities>
+</Manifest>

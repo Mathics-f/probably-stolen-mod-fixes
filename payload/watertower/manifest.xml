@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>watertower</ID>
+  <Name>Water Tower</Name>
+  <Author>Hungo1998520</Author>
+  <ModVersion>1.0.4</ModVersion>
+  <Description>可购买的水塔机器，600L 蓄水，16×18 工作区；支持涡轮加速器系列（基础/高级/超科技）、20L 大水箱、电流转换器等正式版新增物品；产水算法在模组配置中切换（IMBA=0 共享空气，IMBA=1 线性）/ Buyable water tower machine with a 600L tank and a 16×18 work area; supports the new official items (turbo boosters, 20L water tank, current converter); choose shared-air or linear production in the mod config (IMBA=0/1). Community compatibility fix for game 1.0.1.5 (2026-12-22): moved reflection behind the official ModReflect API; gameplay preserved.</Description>
+  <GameVersions>
+    <Version>1.0.1</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>WaterTower.dll</Assembly>
+  </Assemblies>
+  <Capabilities></Capabilities>
+</Manifest>

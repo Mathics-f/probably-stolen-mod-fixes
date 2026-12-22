@@ -1,0 +1,21 @@
+win.title,Water Tower
+label.zone,Work Area
+label.tank,Water Tank
+label.output,Fill Slot
+label.note,Notes
+label.filter,Filter {0}
+button.fill,Fill
+button.fill.tooltip,"Put a water container into the fill slot, then press this button to fill it from the tank."
+tower.name,Water Tower
+tower.status,Tank: {0} L / {1} L
+tower.flavor,A water tower that stores water for you so you no longer need to make daily trips to the catchment.
+tank.name,Water Tower Tank (600L)
+note.name,Water Tower
+note.desc,1. Place a catchment or water purifier in the work area along with a power array. 2. If a water container is placed inside the catchment or purifier the output stays in the machine; otherwise it goes straight into the water tower tank. 3. Put vanilla filter items into the filter slots; they are processed in slot order. 4. Right-click the water tank to equip it for quick pouring.
+note.flavor,Water Tower
+config.imba.label,IMBA production algorithm
+config.imba.tooltip,0 = shared air (default); 1 = legacy linear production. Only affects production from now on and can be switched at any time.
+config.fillfirst.label,Bottles fill first instead of being stored
+config.fillfirst.tooltip,When enabled dragging a liquid container (such as a water bottle) onto the water tower fills it from the tank first instead of storing it. To store items open the tower window and drag them into the work area or fill slot. When disabled drops are stored as before. Can be switched at any time.
+config.maxtowers.label,Maximum water towers purchasable
+config.maxtowers.tooltip,Upper limit (1-5) for how many water towers Dr. Jackson sells. While you own fewer than the limit he always stocks one tower per visit (at most one per visit); at or above the limit he stops stocking. Towers you already own are unaffected (lowering the limit does not take them away).

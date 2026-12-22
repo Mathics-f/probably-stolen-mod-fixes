@@ -1,0 +1,21 @@
+win.title,水塔
+label.zone,工作区
+label.tank,蓄水箱
+label.output,取水槽
+label.note,备注
+label.filter,过滤器{0}
+button.fill,取水
+button.fill.tooltip,"把储水容器放进「取水槽」，再按这个按钮，就会从蓄水箱往容器里灌水。"
+tower.name,水塔
+tower.status,蓄水箱：{0} L / {1} L
+tower.flavor,水塔，用于蓄水，您不再需要每日从集水器中重复取水。
+tank.name,水塔蓄水箱（600L）
+note.name,水塔
+note.desc,1. 工作区内需正常放置集水器或净水器，以及能量阵列。 2. 集水器或净水器内，若放置储水容器，则产物会留在机器内；若不放置储水容器，则产物会直接进入水塔的蓄水区。 3. 过滤器槽内可放入原版过滤物品，按槽位顺序结算。 4. 右键蓄水箱进行装备，可快捷倒水
+note.flavor,水塔
+config.imba.label,IMBA 产水算法
+config.imba.tooltip,0 = 正式版共享空气（默认）；1 = 旧版线性产水。只影响之后的生产，可随时切换。
+config.fillfirst.label,水瓶优先接水而非放入
+config.fillfirst.tooltip,开启后，把水瓶等液体容器拖放到水塔上时，优先从蓄水箱给容器接水，而不是存入水塔（想存入仍可打开水塔窗口拖进工作区/取水槽）。关闭时与旧版一致（拖放即放入）。可随时切换，立即生效。
+config.maxtowers.label,水塔可购买数量上限
+config.maxtowers.tooltip,博士出售水塔的数量上限（1-5）。拥有的水塔少于上限时，博士每次到访必定上架一台（每次最多一台）；达到或超过上限后不再上架。已拥有的水塔不受影响（调低上限不会回收已购的塔）。
